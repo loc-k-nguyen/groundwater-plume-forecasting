@@ -8,7 +8,7 @@
 
 Code and source-traceable summaries for **Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting**, by Loc K. Nguyen and Binh P. Nguyen.
 
-The paper was conditionally accepted to the ACML 2026 Journal Track. Formal acceptance by *Machine Learning* remains conditional on the conference presentation and completion of the final-manuscript requirements. Software version `acml-v15-2026-10-15-r1` corresponds to the current local v15 article and Supplementary. A software release is not evidence of a manuscript upload or final journal publication.
+The paper was conditionally accepted to the ACML 2026 Journal Track. Formal acceptance by *Machine Learning* remains conditional on the conference presentation and completion of the final-manuscript requirements. Software version `acml-v15-2026-12-06-r2` corresponds to the camera-ready v15 article and Supplementary (December 2026), which report correlation-length and anisotropy values from the generator records; see [docs/PARAMETER_LABELS.md](docs/PARAMETER_LABELS.md). A software release is not evidence of a manuscript upload or final journal publication.
 
 ![Research overview showing observed and forecast snapshots, the inference model, ten-seed plume SSIM and scientific limitations](figures/research_overview.png)
 
@@ -18,7 +18,7 @@ The overview uses the archived ten-seed results. Dots represent runs, paired lin
 
 Can a dense observed concentration history forecast later plume fields, and how does adding hydraulic conductivity change the forecast? TA-ANP combines attentive neural-process components, a residual forecast anchor, history-derived flow features, and plume-specific losses. TA-ANP-noK receives concentration history and query time; TA-ANP-full also receives conductivity.
 
-The protocol observes `C[0]` through `C[14]` (days 1–75) and predicts `C[15]` through `C[24]` (days 90–365). Future targets supervise training configurations. Future snapshots of an evaluated realization are excluded from inference inputs. This is forecasting beyond observed context, not extrapolation beyond the training target-time range.
+The protocol observes `C[0]` through `C[14]` (days 1–75) and predicts `C[15]` through `C[24]` (days 90–365). Future targets supervise training configurations. Future snapshots of an evaluated realization are excluded from inference inputs. For TA-ANP and the sequence-model comparisons this is forecasting beyond observed context, not extrapolation beyond the training target-time range; the cCGAN and diffusion references are trained on `C[0]`–`C[14]` targets only.
 
 Across ten seeds on the fixed split, the paper reports plume SSIM of `0.833 ± 0.005` for noK and `0.808 ± 0.008` for full. These results apply to the studied synthetic design. They do not establish that conductivity is physically unimportant, that sparse observations suffice, or that independent geology has been tested.
 
