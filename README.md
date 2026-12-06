@@ -4,100 +4,103 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB.svg)](REPRODUCE.md)
 
-[Reproduction guide](REPRODUCE.md) · [Evidence mapping](docs/PAPER_MAPPING.md) · [Software guide](docs/SOFTWARE_GUIDE.md) · [Citation](CITATION.cff)
+Code and result artifacts for
 
-Code and source-traceable summaries for **Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting**, by Loc K. Nguyen and Binh P. Nguyen.
+> Loc K. Nguyen and Binh P. Nguyen. **Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting.** Conditionally accepted to the ACML 2026 Journal Track (*Machine Learning*).
 
-The paper was conditionally accepted to the ACML 2026 Journal Track. Formal acceptance by *Machine Learning* remains conditional on the conference presentation and completion of the final-manuscript requirements. Software version `acml-v15-2026-10-15-r1` corresponds to the current local v15 article and Supplementary. A software release is not evidence of a manuscript upload or final journal publication.
+Release [`acml-v15-2026-12-06-r2`](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/tree/acml-v15-2026-12-06-r2) corresponds to the camera-ready article and its Supplementary Information.
 
-![Research overview showing observed and forecast snapshots, the inference model, ten-seed plume SSIM and scientific limitations](figures/research_overview.png)
+![Forecasting protocol, model overview and ten-seed plume SSIM of TA-ANP-noK and TA-ANP-full](figures/research_overview.png)
 
-The overview uses the archived ten-seed results. Dots represent runs, paired lines join matching seed IDs, and diamonds with error bars show means and sample standard deviations. The SSIM axis displays 0.78–0.85. The schematic summarizes inference; it does not depict a new experiment or certify independent-geology transfer. [Figure sources and interpretation](docs/FIGURES.md).
+## Overview
 
-## Research question
+We forecast two-dimensional contaminant concentration fields at days 90–365 (snapshots `C[15]`–`C[24]`) from a dense observed history at days 1–75 (`C[0]`–`C[14]`) in synthetic heterogeneous aquifers. The Temporal Attentive Neural Process (TA-ANP) combines attentive neural-process components with a residual forecast anchored to the last observed frame, a flow context derived from the observed centroid trajectory, and plume-weighted losses.
 
-Can a dense observed concentration history forecast later plume fields, and how does adding hydraulic conductivity change the forecast? TA-ANP combines attentive neural-process components, a residual forecast anchor, history-derived flow features, and plume-specific losses. TA-ANP-noK receives concentration history and query time; TA-ANP-full also receives conductivity.
+Two input regimes are compared under the same protocol: **TA-ANP-noK** receives the concentration history and the query time; **TA-ANP-full** additionally receives the hydraulic-conductivity field *K*. Future fields of the training configurations supervise training. For an evaluated realization, only `C[0]`–`C[14]` enter the model.
 
-The protocol observes `C[0]` through `C[14]` (days 1–75) and predicts `C[15]` through `C[24]` (days 90–365). Future targets supervise training configurations. Future snapshots of an evaluated realization are excluded from inference inputs. This is forecasting beyond observed context, not extrapolation beyond the training target-time range.
+## Main results
 
-Across ten seeds on the fixed split, the paper reports plume SSIM of `0.833 ± 0.005` for noK and `0.808 ± 0.008` for full. These results apply to the studied synthetic design. They do not establish that conductivity is physically unimportant, that sparse observations suffice, or that independent geology has been tested.
+Common test set (170 realizations), snapshot indices 15–24; mean ± standard deviation over ten training seeds. Sources: [`tables/obj2_acml_final_10seed_matched_baseline_metrics.csv`](tables/obj2_acml_final_10seed_matched_baseline_metrics.csv), [`tables/obj2_acml_naive_baselines.csv`](tables/obj2_acml_naive_baselines.csv) and [`tables/last_observation_seed0_diagnostic_metrics_summary.json`](tables/last_observation_seed0_diagnostic_metrics_summary.json).
 
-## Software at a glance
+| Model | Training targets | Plume SSIM ↑ | Global SSIM ↑ | Centroid error (px) ↓ |
+|---|---|---|---|---|
+| **TA-ANP-noK** | 15–24 | **0.833 ± 0.005** | **0.894 ± 0.003** | 8.64 ± 1.52 |
+| TA-ANP-full | 15–24 | 0.808 ± 0.008 | 0.860 ± 0.010 | 9.59 ± 1.64 |
+| Cross-attentive NP | 15–24 | 0.758 ± 0.018 | 0.823 ± 0.013 | 15.28 ± 2.96 |
+| EarthformerLite | 15–24 | 0.701 ± 0.014 | 0.678 ± 0.021 | 7.79 ± 0.61 |
+| ACDiff (guided diffusion) | 0–14 | 0.677 ± 0.009 | 0.721 ± 0.021 | 25.15 ± 3.63 |
+| DyDiff (guided diffusion) | 0–14 | 0.678 ± 0.006 | 0.733 ± 0.018 | 25.34 ± 3.63 |
+| cCGAN-K (γ = 0.5) | 0–14 | 0.650 ± 0.015 | 0.723 ± 0.015 | 49.24 ± 7.46 |
+| cCGAN-K (γ = 0.25) | 0–14 | 0.650 ± 0.016 | 0.723 ± 0.015 | 49.30 ± 6.60 |
+| Last observation (no training) | – | 0.745 | 0.850 | 34.95 |
+| Linear extrapolation (no training) | – | 0.337 | 0.576 | 24.72 |
+| Centroid shift (no training) | – | 0.711 | 0.833 | 3.56 |
 
-The package connects PyTorch forecasting models, plume-aware evaluation, seed-aligned statistical analysis and artifact-level provenance checks. Data-free tests exercise inference shapes, noK input invariance, CLI behavior, evidence integrity and output safety. Archived tables and aggregate figures are available for inspection without simulator fields.
+Seed-aligned two-sided tests favor TA-ANP-noK over TA-ANP-full on plume and global SSIM. The diffusion and cCGAN references are trained on an earlier target window, so their comparison with TA-ANP does not isolate the benefit of history.
 
-| Start here | Purpose |
-|---|---|
-| [Reproduction guide](REPRODUCE.md) | Run CPU verification and rebuild summaries |
-| [Software guide](docs/SOFTWARE_GUIDE.md) | Find models, evaluation tools and extension boundaries |
-| [Paper mapping](docs/PAPER_MAPPING.md) | Trace manuscript claims to code and evidence |
-| [Figure catalog](docs/FIGURES.md) | Understand the plots and their statistical units |
-| [Security and restricted inputs](SECURITY.md) | Handle private data and trusted checkpoints |
+## Installation and verification
 
-## Quick start without the simulation data
-
-Use Python 3.9. Install CPU PyTorch separately, then the tested analysis requirements:
+The data-free checks run on CPU with Python 3.9:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate            # Windows: .venv\Scripts\Activate.ps1
 python -m pip install torch==2.1.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-cpu-lock.txt
-python scripts/check_release.py
+
 python -m unittest discover -s tests -v
-python scripts/validate_release_artifacts.py
-python scripts/verify_revision_evidence.py
 python scripts/reproduce_summaries.py --out-dir outputs/reproduction
-python scripts/make_figures.py --out_dir outputs/reproduction/figures
-python scripts/make_research_overview.py --out-dir outputs/reproduction/overview
-python scripts/build_manifest.py --check
+python scripts/verify_revision_evidence.py
 ```
 
-On Windows, activate with `.venv\Scripts\Activate.ps1`. These commands parse sources, check the manifest and evidence, run small synthetic CPU forward passes, recompute six seed-aligned tests and grouped-split statistics, aggregate archived diagnostic summaries, and regenerate two aggregate plots and the research overview. They do not train a model.
+These commands run the regression tests (including small synthetic forward passes), recompute the seed-aligned tests and grouped-split statistics from the released per-seed values, and verify the result artifacts against their recorded SHA-256 hashes. [REPRODUCE.md](REPRODUCE.md) lists the full sequence run in continuous integration and the stages that need the simulation fields.
 
-## Where to see passing checks
+Training requires the simulation fields, which are not distributed:
 
-Open the repository's **Actions** tab, select **CPU reproducibility checks**, and open a completed run. Its Summary shows the conclusion; the **verify** job contains the individual commands and logs. The verification summary records the tested commit and the data-free checks completed for that run. Green checks certify these CPU checks, not restricted-data training or journal acceptance.
+```bash
+python scripts/train_ta_anp.py --help
+```
 
-The badge refers to the remote default-branch workflow. Match the tested commit to the version you use; a later default-branch check may concern different code. For a paper or portfolio, link to [the fixed software version](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/tree/acml-v15-2026-10-15-r1) as well as the repository overview.
+The recorded noK setting is [`configs/ta_anp_no_k.json`](configs/ta_anp_no_k.json): 150 epochs, 320 × 320 patches, effective batch size 16 (batch 1 with gradient accumulation 16), AdamW with learning rate 1e-4 and no weight decay.
 
-## Diagnostic figures
+## Repository structure
 
-![Per-horizon plume overlap, centroid displacement, summed-concentration error and false positive/negative area](figures/fig_horizon_curves.png)
-
-Forecast-step diagnostics for TA-ANP-noK. Shaded bands show the standard deviation across seeds. These plots expose changes in overlap, location, summed concentration and detection errors as the horizon grows; the summed-concentration diagnostic is not a conservative mass-balance residual.
-
-![Global SSIM compared with centroid displacement error on the common test set](figures/fig_paradox_scatter.png)
-
-Global SSIM and centroid error describe different aspects of forecast quality. A static reference can score well on global similarity while missing plume movement. Reference models have different input regimes and training-target windows, so this figure does not isolate the effect of history. See the [figure catalog](docs/FIGURES.md) for source artifacts, seed accounting and limitations.
-
-## What is reproducible here
-
-| Included | Scope |
+| Path | Contents |
 |---|---|
-| TA-ANP model, training and prediction export | Requires separately authorized simulation fields and checkpoints for substantive runs |
-| Cross-attentive NP and EarthformerLite models | Representative configurations and metrics; family-specific trainers are not included |
-| cCGAN-K, ACDiff and DyDiff references | Configurations, metrics and the cCGAN data loader; complete trainers are not included |
-| Statistical and summary analysis | Runs on the included lightweight artifacts on CPU |
-| Fixed and conductivity-grouped splits | Preserved definitions, with explicit reuse and twin limitations |
-| Screening, pairing and uncertainty evidence | Archived summaries, not reconstruction from omitted caches |
+| `src/models/` | TA-ANP, cross-attentive neural process and EarthformerLite |
+| `src/data/` | Sequence patch datasets and the cCGAN-K data loader |
+| `src/eval/` | Plume-region SSIM, centroid error and query-model evaluation |
+| `scripts/` | Training, prediction export, metrics, statistical tests, figures and release checks |
+| `configs/` | Recorded settings for the TA-ANP variants and comparison models |
+| `metadata/` | Fixed and conductivity-grouped splits, normalization statistics and audit records |
+| `tables/` | Per-seed and aggregate results behind the tables of the paper |
+| `tests/` | CPU regression tests |
+| `docs/` | [Software guide](docs/SOFTWARE_GUIDE.md), [paper mapping](docs/PAPER_MAPPING.md), [figures](docs/FIGURES.md), [provenance](docs/PROVENANCE.md), [parameter labels](docs/PARAMETER_LABELS.md) |
 
-See [REPRODUCE.md](REPRODUCE.md) for commands and [docs/PAPER_MAPPING.md](docs/PAPER_MAPPING.md) for the manuscript mapping.
+## Data availability and scope
 
-## Scientific limits
+The simulated concentration and conductivity fields, groundwater model files, trained checkpoints and prediction caches are not included. The release therefore supports inspection of the reported summaries and recomputation of the statistical tests, but not end-to-end reproduction of every result. A complete training pipeline is included for TA-ANP only; the comparison models are provided as implementations or configurations with their recorded metrics (see [RELEASE_SCOPE.md](RELEASE_SCOPE.md)).
 
-The main split is configuration-disjoint but reuses exact conductivity arrays. The conductivity-grouped split removes byte-identical reuse, yet 30 of 31 distinct test fields and all 15 validation fields have amplitude-rescaled training twins. It therefore does not test independent geology. TA-ANP-noK also retains geology information indirectly in its observed plume history.
+## Limitations
 
-The deterministic results use the latent prior mean. Archived latent samples are poorly calibrated: nominal 90% intervals cover about 39% of reference values. Screening removes two anomalous test snapshot pairs for selected within-family diagnostics; original unscreened results and the pairing evidence are retained. The grouped noK seed-0 rerun replaces an earlier smoke-resumed run, as recorded in the evidence. Other requested controls and fresh independent geology remain unperformed in this paper snapshot.
+- The fixed split is configuration-disjoint but reuses identical conductivity arrays across partitions. A conductivity-grouped split removes this reuse, yet 30 of its 31 test fields and all 15 validation fields have amplitude-rescaled twins in training, so neither split tests transfer to independent geology (Supplementary Section S10).
+- Reported forecasts use the latent prior mean. Nominal 90% prior-predictive intervals cover about 39% of reference values (Supplementary Section S8).
+- The results apply to the studied synthetic design. They do not show that conductivity is physically unimportant or that sparse observations suffice.
 
-## Layout and availability
+## Citation
 
-`src/` contains the models, loaders and metrics; `scripts/` contains entry points and verification; `configs/` contains representative run settings; `metadata/` contains fixed splits and audit evidence; `tables/` contains lightweight results; `tests/` contains CPU regressions; `docs/` records scope and provenance. `figures/` contains only aggregate plots. Generated outputs go under ignored `outputs/`.
+```bibtex
+@unpublished{nguyen2026taanp,
+  author = {Nguyen, Loc K. and Nguyen, Binh P.},
+  title  = {Observation-Conditioned Temporal Attentive Neural Processes for
+            Long-Horizon Groundwater Plume Forecasting},
+  note   = {Conditionally accepted to the ACML 2026 Journal Track (Machine Learning)},
+  year   = {2026}
+}
+```
 
-Raw simulation fields, simulator assets and launch commands, checkpoints, full prediction caches, infrastructure, credentials, reviewer correspondence, manuscript drafts and full project history are excluded. Inspection of summaries is reproducible; complete end-to-end model reproduction is not possible from this repository alone. No access to restricted assets is implied.
+Software metadata are in [CITATION.cff](CITATION.cff).
 
-## Citation and license
+## License
 
-[CITATION.cff](CITATION.cff) describes the software and the associated unpublished manuscript without inventing a DOI, volume, pages or final acceptance. Paper author credit is distinct from software contribution credit.
-
-Original study code is distributed under the owner-authorized [MIT license](LICENSE); the original BSD notice is retained in [docs/LICENSE-BSD-3-Clause-original.txt](docs/LICENSE-BSD-3-Clause-original.txt). Upstream libraries keep their own licenses. Neither license grants rights to excluded data or simulator assets. See [the changelog](CHANGELOG.md) for the bounded tooling changes.
+The code is released under the [MIT license](LICENSE). The original BSD-3-Clause notice is retained in [docs/LICENSE-BSD-3-Clause-original.txt](docs/LICENSE-BSD-3-Clause-original.txt). Neither license covers the excluded simulation data or groundwater model assets.

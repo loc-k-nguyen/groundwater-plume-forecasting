@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this software snapshot and the associated manuscript; update publication metadata after formal acceptance."
+message: "If you use this software, please cite the associated article."
 type: software
 title: "Groundwater plume forecasting with TA-ANP"
 authors:
@@ -7,9 +7,14 @@ authors:
     given-names: "Loc K."
 repository-code: "https://github.com/loc-k-nguyen/groundwater-plume-forecasting"
 license: MIT
-version: "acml-v15-2026-10-15-r1"
-date-released: "2026-10-15"
-abstract: "Paper-scoped forecasting code, lightweight numerical evidence, and CPU verification. The associated ACML 2026 Journal Track manuscript is conditionally accepted; formal journal acceptance and publication metadata remain pending."
+version: "acml-v15-2026-12-06-r2"
+date-released: "2026-12-06"
+abstract: "Code and result artifacts for observation-conditioned Temporal Attentive Neural Processes (TA-ANP) that forecast long-horizon groundwater contaminant plumes from observed concentration histories."
+keywords:
+  - neural processes
+  - spatiotemporal forecasting
+  - groundwater contaminant transport
+  - surrogate modelling
 preferred-citation:
   type: unpublished
   title: "Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting"
@@ -19,4 +24,4 @@ preferred-citation:
     - family-names: "Nguyen"
       given-names: "Binh P."
   year: 2026
-  notes: "Conditionally accepted to the ACML 2026 Journal Track. Formal Machine Learning acceptance follows the required presentation and final-manuscript process."
+  notes: "Conditionally accepted to the ACML 2026 Journal Track (Machine Learning)."

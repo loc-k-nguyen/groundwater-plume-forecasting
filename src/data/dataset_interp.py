@@ -1,12 +1,13 @@
 """
 Sequence-aware patch datasets for temporal forecasting protocols.
 
-Two protocols:
-  extrap: train t=0..14, test future t=15..24
-  interp: train even indices {0,2,...,24}, test odd indices {1,3,...,23}
+Each protocol splits the 25 snapshot indices into a context set (model input)
+and a target set (prediction):
+  extrap: context t=0..14, targets t=15..24 (the forecasting protocol of the paper)
+  interp: context on even indices {0,2,...,24}, targets on odd indices {1,3,...,23}
 
-Both protocols require the model to see the full K-field and a subset of the
-concentration sequence during training, then predict at held-out timesteps.
+Keys and attributes named "train" and "test" refer to these context and target
+snapshot sets, not to the partition of configurations, which the split file defines.
 
 This module provides:
   GroundwaterSequencePatchDataset: base class for both protocols
@@ -15,8 +16,7 @@ This module provides:
   build_files(): helper shared with trainers
 """
 
-import os
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List
 
 import numpy as np
 import torch
@@ -137,8 +137,7 @@ class GroundwaterSequencePatchDataset(Dataset):
 
 class ExtrapolationDataset(GroundwaterSequencePatchDataset):
     """
-    Primary protocol: train t=0..14, test future t=15..24.
-    Identical to the conference protocol.
+    Forecasting protocol: context t=0..14, targets t=15..24.
     """
 
     def __init__(self, files: List[str], stats: Dict, **kwargs):
@@ -153,8 +152,8 @@ class ExtrapolationDataset(GroundwaterSequencePatchDataset):
 
 class InterpolationDataset(GroundwaterSequencePatchDataset):
     """
-    Secondary protocol: train on even timestep indices {0,2,...,24},
-    test on odd indices {1,3,...,23}.
+    Secondary protocol: context on even timestep indices {0,2,...,24},
+    targets on odd indices {1,3,...,23}.
     """
 
     def __init__(self, files: List[str], stats: Dict, **kwargs):

@@ -1,14 +1,21 @@
-# Source provenance and preservation
+# Provenance
 
-This repository starts from an allowlisted copy of the reviewed candidate code package, with paper-specific pairing, screening, grouped-split, twin and prior-predictive summaries added from archived outputs. The full development history is excluded.
+The repository was assembled from the research code base by copying an explicit list of files. The development history of the research project is not included.
 
-The primary models, loaders, training entry point, evaluation scripts, numerical CSVs, normalization metadata and fixed splits preserve their original scientific content. Package-maintenance changes add manifest verification, restrict generated outputs to ignored locations, and test noK input invariance and archived-summary consistency. They do not train or change a model.
+## Recorded hashes
 
-Each record in `source_snapshot.json` gives the original SHA-256 and copied SHA-256. JSON transformations remove only listed restricted fields whose values expose machine-local paths or asset roots. Every other field is retained; original sources stay outside this repository. Scientific sample identifiers and hashes, including exceptions and the superseded grouped seed-0 run, remain visible.
+[`source_snapshot.json`](source_snapshot.json) gives, for every copied file, the SHA-256 hash of the original and of the released copy. Most files are byte-identical copies. Where a released file differs from its original, the record has a `release_change` or `removed_restricted_fields` entry. These changes are:
 
-The original BSD-3-Clause notice is preserved in `LICENSE-BSD-3-Clause-original.txt`. MIT is added at the user's request for the study code. Upstream dependencies are not vendored. A formal origin and copyright review remains a gate before public release; the repository does not establish rights to restricted assets.
+- **October 15, 2026.** `scripts/make_figures.py` writes to the ignored `outputs/` directory and refuses to overwrite released directories; `scripts/paired_significance_tests.py` rejects duplicate, unmatched and non-finite seed values. Calculations for valid inputs are unchanged.
+- **December 6, 2026.** Docstrings in `src/models/ta_anp.py`, `scripts/train_ta_anp.py` and `src/data/dataset_interp.py` use the terminology of the paper, and unused imports were removed from four modules. The abstract syntax tree of each module is otherwise identical to the original.
+- **JSON records.** Eight JSON result and audit files were rewritten when copied, so their bytes differ from the originals. The pairing audit omits 18 embedded groundwater-model setup strings, and the twin audit omits three local input paths; the removed key paths are listed in the snapshot. All other values, including sample identifiers, field hashes and screening results, are retained.
 
-Language-model assistance included repository preparation, code inspection, statistical checking and editorial work. Human authors remain responsible for scientific interpretation, source provenance and final release approval. No automated check establishes authorship or guarantees the absence of every possible sensitive item.
-# Restricted nested fields
+`scripts/check_release.py` verifies all recorded hashes, and `MANIFEST.csv` covers the complete released file set. `.gitattributes` disables line-ending conversion so that the hashes hold on every platform.
 
-The private pairing audit omits 18 embedded LPF simulator-setup strings. All other diagnostic JSON values, including nominal identifiers, field hashes, pairing evidence and screening results, are preserved. The removed key paths and both source/copy hashes are recorded in `source_snapshot.json`. Fixed split files are copied byte for byte. Git preserves original line endings so evidence hashes remain portable across fresh clones.
+## License
+
+The original BSD-3-Clause notice is retained in [LICENSE-BSD-3-Clause-original.txt](LICENSE-BSD-3-Clause-original.txt); the released code is distributed under the MIT license. Third-party dependencies are not vendored and keep their own licenses.
+
+## Use of language-model tools
+
+Language-model tools assisted with assembling the repository, writing documentation and checking code and statistics. The authors reviewed the content and are responsible for it.

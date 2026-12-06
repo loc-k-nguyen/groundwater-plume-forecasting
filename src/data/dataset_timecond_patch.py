@@ -1,5 +1,4 @@
-import os
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Optional
 
 import numpy as np
 import torch

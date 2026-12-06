@@ -1,7 +1,5 @@
 # Contributing
 
-Use a branch and a focused pull request. Describe the change and its verification. Run the CPU checks in REPRODUCE.md. Do not commit raw fields, checkpoints, caches, simulator material, credentials or generated outputs.
+Bug reports and questions are welcome as GitHub issues. When reporting a numerical discrepancy, please name the table or artifact, its SHA-256 hash from `MANIFEST.csv`, and the command that reproduces it.
 
-Preserve scientific identifiers, fixed splits, archived numerical sources and limitations. Changes to a model or protocol must be documented as new research; they must not replace the paper's recorded results. Keep manuscript versions separate from software release versions.
-
-Report suspected numerical or provenance errors with the relevant artifact identifier, source hash and a minimal reproduction. Do not include restricted assets in an issue or pull request.
+Pull requests should be focused and pass the checks in [REPRODUCE.md](REPRODUCE.md). Please do not commit simulation fields, checkpoints, prediction caches or generated outputs. The tables and splits that correspond to the paper are kept unchanged; new models or protocols belong in separate files and versions.
