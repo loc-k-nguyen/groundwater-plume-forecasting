@@ -184,8 +184,9 @@
   {
     "path": "scripts/train_ta_anp.py",
     "source_sha256": "84f5cc6886281a51a968b493f91de3b9260d4098000f2ffcae922b1c2293c8d2",
-    "copied_sha256": "84f5cc6886281a51a968b493f91de3b9260d4098000f2ffcae922b1c2293c8d2",
-    "origin": "candidate_v7"
+    "copied_sha256": "f6461845964609f2515a28ba1b631b5d6f6bc3e3aa9870b6aaac1373d5aa31ea",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "scripts/validate_release_artifacts.py",
@@ -214,14 +215,16 @@
   {
     "path": "src/data/dataset_interp.py",
     "source_sha256": "2699b00128c72c447a09018dce9fac6705ff10815f3d1d4de84c51687e71933d",
-    "copied_sha256": "2699b00128c72c447a09018dce9fac6705ff10815f3d1d4de84c51687e71933d",
-    "origin": "candidate_v7"
+    "copied_sha256": "2b33bc6e51300945b4d4f825995f8bb221b9aea573a0ebb19ad5901081814419",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "src/data/dataset_timecond_patch.py",
     "source_sha256": "b203388ab4c43df7adc0c37d18f74f81fe29d936b68ab7b4a96486420b2e4d6b",
-    "copied_sha256": "b203388ab4c43df7adc0c37d18f74f81fe29d936b68ab7b4a96486420b2e4d6b",
-    "origin": "candidate_v7"
+    "copied_sha256": "070ae9dfa3144ea3d1a19c728978be3a5bd854fb60e6d54de5f247861bd952d3",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "src/data/io.py",
@@ -244,8 +247,9 @@
   {
     "path": "src/eval/evaluate_query_model.py",
     "source_sha256": "b66f9fb727818c2491872ff5e14c4e94063fa7e41075fb1d058b4805b2dc484c",
-    "copied_sha256": "b66f9fb727818c2491872ff5e14c4e94063fa7e41075fb1d058b4805b2dc484c",
-    "origin": "candidate_v7"
+    "copied_sha256": "b7b672628a1d88ed2c6279e7cdb3e62440c3b6266e6cccd3a6c2f16e6551c5ce",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "src/eval/plume_ssim.py",
@@ -262,8 +266,9 @@
   {
     "path": "src/models/earthformer_lite.py",
     "source_sha256": "574cf39ef912c16d6210105fdd7bd754d447b8511d452276e95a4fc4e1ac30e8",
-    "copied_sha256": "574cf39ef912c16d6210105fdd7bd754d447b8511d452276e95a4fc4e1ac30e8",
-    "origin": "candidate_v7"
+    "copied_sha256": "32bea9b8739f9bbf64749018a05c6d69134e7278ba2ed2ab6f3d14a5500bc534",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "src/models/neural_process.py",
@@ -274,8 +279,9 @@
   {
     "path": "src/models/ta_anp.py",
     "source_sha256": "c77d15fd8d1248917b93822c4ccf3701f8ead61941aa3509a8eb1f565d9e8947",
-    "copied_sha256": "c77d15fd8d1248917b93822c4ccf3701f8ead61941aa3509a8eb1f565d9e8947",
-    "origin": "candidate_v7"
+    "copied_sha256": "feb6c18892e2ece6cb84259f00e91264b561adfe927a91ecb1c200e115129675",
+    "origin": "candidate_v7",
+    "release_change": "2026-12-06: docstrings aligned with the paper's terminology (TA-ANP name; context/target snapshot sets) and unused imports removed; AST identical apart from docstrings and those imports"
   },
   {
     "path": "tables/last_observation_seed0_diagnostic_metrics_summary.json",

@@ -1,8 +1,10 @@
 """
-Trainer for Transport-Aware Attentive Neural Process forecasting runs.
+Training entry point for TA-ANP forecasting runs.
 
-Primary protocol is extrapolation. The CLI keeps ablation flags so the full
-method and stripped variants are traceable from their saved config.json files.
+Under the default ``extrap`` protocol the model observes C[0]..C[14] and is
+supervised on C[15]..C[24] of the training configurations; evaluated
+realizations contribute only C[0]..C[14] as inputs. The CLI keeps the ablation
+flags so that each variant is traceable from its saved config.json.
 """
 
 from __future__ import annotations

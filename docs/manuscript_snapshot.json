@@ -2,15 +2,14 @@
   "preparation_date": "2026-12-06",
   "title": "Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting",
   "status": "Conditional acceptance to ACML 2026 Journal Track; formal journal acceptance pending presentation and final manuscript process",
-  "manuscript_version": "v15 camera-ready corrections of 2026-12-05: correlation-length and anisotropy labels follow the generator records; no result changed; no verified portal upload",
-  "last_submission_identified_in_local_records": "Historical handoff names v14b; actual portal version, including whether v15 was uploaded, remains unverified",
+  "manuscript_version": "Camera-ready v15, December 2026: correlation-length and anisotropy values follow the generator records and the Code availability statement links this repository; no numerical result changed",
   "article": {
-    "sha256": "147cb73d4a73b85165b5dcbca5118310fb22079f44bd52148273671462704d9c",
+    "sha256": "3658d8f7ed5360ff1ef51be6e1e6e3032a4d98dfd7292881ec12a7d5460c1f47",
     "pages": 20,
-    "source_sha256": "c952336a4f7818fd3ba532f88f15a2acc44f22c294353fd8415820c2745bfaf6"
+    "source_sha256": "ebea0bdb2aa6124f25abd33f57009677e8f38cb031aba6007b043f88c4be9685"
   },
   "supplementary": {
-    "sha256": "49ba131773c430e5258400d3223a69244585110a3bcdcd61c527bdcd29dbfa4b",
+    "sha256": "d22e9c0e2a7a809f2f001f2793f3c684ec20996dcce4b906d63100ff4cd74216",
     "pages": 15,
     "source_sha256": "3a8a3f59ef53d2c596fb273d08f36f73c549c9bafa82f4ca2a86cc83ffe0f352"
   },
@@ -30,5 +29,5 @@
       "supplementary_source": "0a5b85a265522fee0aa2a77351d8ad2e2dadae1e4e5ce61c9dbdb8f5869480d6"
     }
   },
-  "last_checked": "2026-10-15"
+  "last_checked": "2026-12-06"
 }
