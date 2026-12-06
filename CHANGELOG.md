@@ -2,23 +2,16 @@
 
 ## acml-v15-2026-12-06-r2
 
-- Map to the camera-ready v15 article and Supplementary (corrections of December 5, 2026).
-- Add `metadata/parameter_labels_recorded.csv` and `docs/PARAMETER_LABELS.md`: the parameter registry swaps
-  correlation-length and anisotropy level indices in 108 off-diagonal configurations; the paper now
-  reports the generator-record values. Cell membership, splits, hashes and metrics are unchanged.
-- State that the cCGAN and diffusion references are trained on `C[0]`–`C[14]` targets only.
-- No code, configuration, split, numerical table or figure changed. The earlier tag
-  `acml-v15-2026-10-15-r1` is kept unchanged.
+- Corresponds to the camera-ready article and Supplementary Information (December 2026), whose Code availability statement links this repository.
+- Added `metadata/parameter_labels_recorded.csv` and `docs/PARAMETER_LABELS.md`. The parameter registry swaps the correlation-length and anisotropy levels in 108 of 162 configurations; the paper now reports the values recorded by the field generator. Split membership, hashes and metrics are unchanged.
+- Docstrings now use the paper's terminology: the model name TA-ANP and the context/target snapshot sets of the forecasting protocol. Unused imports were removed. Each edited module has the same syntax tree as before apart from docstrings and those imports (see `docs/PROVENANCE.md`).
+- Rewrote the README and documentation, added the main results table and stated that the cCGAN and diffusion references are trained on `C[0]`–`C[14]` targets.
+- No model, configuration, split, numerical table or figure changed.
 
 ## acml-v15-2026-10-15-r1
 
-- Align manuscript metadata with the current v15 draft after the October 12 merge.
-- Keep release-scope and integrity checks active under optimized Python.
-- Protect source/evidence directories from summary and aggregate-figure output; use ignored outputs by default.
-- Reject duplicate, unmatched and nonfinite paired-test inputs.
-- Add synthetic regression tests for these boundaries and an introductory software guide.
-- Preserve the archived model code, configurations, fixed splits, numerical tables and displayed figures.
-
-These are software and documentation changes, not new groundwater experiments. The original release provenance is retained; documented CLI changes have separate copied hashes. The owner approved this version's code-only public release on October 15, 2026.
-
-Later model, protocol or evaluation changes belong in new versions with their own evidence. A published paper-corresponding tag must remain unchanged.
+- First public release, corresponding to the v15 article and Supplementary Information of October 2026.
+- Integrity checks stay active under optimized Python (`python -O`).
+- Summary and figure scripts write only to ignored output directories.
+- Paired tests reject duplicate, unmatched and non-finite seed values.
+- Added synthetic regression tests for these cases and a software guide.

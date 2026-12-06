@@ -1,24 +1,22 @@
-# Manuscript and code mapping
+# Mapping between the paper and this repository
 
-The current local manuscript is v15. The former v16 corrections were merged into v15 on October 12, 2026; v16 is no longer a separate active draft. The actual last-uploaded version has not been verified against the submission portal. Historical handoffs identify v14b; whether v15 was subsequently uploaded remains unconfirmed. Local source versions are not evidence of a portal upload. `manuscript_snapshot.json` identifies the article and Supplementary by their hashes. Software snapshot identifiers are separate from manuscript versions; this package uses tag `acml-v15-2026-10-15-r1`.
+Release `acml-v15-2026-12-06-r2` corresponds to the camera-ready article and Supplementary Information, identified by their SHA-256 hashes in [`manuscript_snapshot.json`](manuscript_snapshot.json).
 
-## Evidence mapping
-
-| Manuscript content | Released evidence or code |
+| Paper content | Code and artifacts |
 |---|---|
-| Main model and noK/full/FiLM regimes | `src/models/ta_anp.py`, `src/models/neural_process.py`, `configs/ta_anp_*.json`, `scripts/train_ta_anp.py` |
-| Temporal supervision and inference differences | `metadata/training_protocols.csv`, `metadata/param_split_fixed.json`, `src/data/dataset_interp.py` |
-| Main common-test-set comparison | `tables/obj2_acml_final_10seed_matched_baseline_metrics.csv` |
-| Component ablations | `tables/obj2_ta_anp_10seed_ablation_summary.csv`, `configs/ta_anp_no_*.json` |
-| Primary two-sided tests | `tables/primary_metric_per_seed.csv`, `tables/obj2_acml_primary_metric_two_sided_stats.csv`, `scripts/verify_revision_evidence.py` |
-| Plume and full-field diagnostics | `tables/obj2_acml_ta_anp_full_vs_nok_shape_metrics.csv`, `scripts/compute_plume_metrics.py` |
-| Pairing disclosure, Supplementary S6 | `metadata/pairing_and_screening_audit.json` |
-| Screening, Supplementary S7 | `tables/obj2_acml_screened_all_metrics.csv`, `tables/obj2_acml_screened_all_metrics_tests.csv`, threshold summaries |
-| Prior predictive sampling, Supplementary S8 | `tables/uq_ta_anp_no_k.csv`, `tables/uq_ta_anp_no_k.json`, `tables/uq_decompose_no_k.json` |
-| Grouped comparison and twins, Supplementary S10 | `metadata/param_split_grouped_k_v5.json`, `metadata/conductivity_twin_audit.json`, `tables/obj2_acml_grouped_split.json` |
+| TA-ANP and its noK, full and FiLM-K regimes | `src/models/ta_anp.py`, `src/models/neural_process.py`, `configs/ta_anp_*.json`, `scripts/train_ta_anp.py` |
+| Forecasting protocol and training-target windows | `metadata/training_protocols.csv`, `metadata/param_split_fixed.json`, `src/data/dataset_interp.py` |
+| Table 1, common test-set comparison | `tables/obj2_acml_final_10seed_matched_baseline_metrics.csv`, `tables/obj2_acml_naive_baselines.csv` |
+| TA-ANP component ablations | `tables/obj2_ta_anp_10seed_ablation_summary.csv`, `configs/ta_anp_no_*.json` |
+| Primary seed-aligned two-sided tests | `tables/primary_metric_per_seed.csv`, `tables/obj2_acml_primary_metric_two_sided_stats.csv`, `scripts/verify_revision_evidence.py` |
+| Plume-shape and per-horizon diagnostics | `tables/obj2_acml_ta_anp_full_vs_nok_shape_metrics.csv`, `tables/obj2_ta_anp_no_k_shape_metrics_by_timestep.csv`, `scripts/compute_plume_metrics.py` |
+| Supplementary S6, sample pairing audit | `metadata/pairing_and_screening_audit.json` |
+| Supplementary S7, anomaly screening | `tables/obj2_acml_screened_all_metrics.csv`, `tables/obj2_acml_screened_all_metrics_tests.csv`, `tables/obj2_acml_threshold_*` |
+| Supplementary S8, prior-predictive sampling | `tables/uq_ta_anp_no_k.csv`, `tables/uq_ta_anp_no_k.json`, `tables/uq_decompose_no_k.json` |
+| Supplementary S10, conductivity-grouped split and twins | `metadata/param_split_grouped_k_v5.json`, `metadata/conductivity_twin_audit.json`, `tables/obj2_acml_grouped_split.json` |
 
-Main-split evaluation contains 170 test realizations; the grouped split contains 180. The grouped split is byte-disjoint, not statistically independent. Nominal identifiers remain intact and do not certify the generating parameters of the exceptional rerun. Later independent-geology campaigns and research extensions are excluded.
+The fixed split has 170 test realizations; the conductivity-grouped split has 180. The grouped split has no byte-identical conductivity arrays across partitions, but most of its test fields have amplitude-rescaled twins in training (Supplementary Section S10).
 
-The fixed-split definition, model code and source metrics are preserved. Release tooling checks and aggregates those artifacts without altering validated numerical sources. `docs/source_snapshot.json` records source and copied SHA-256 values, including transformations and the two documented CLI safety changes. `MANIFEST.csv` covers the final included file set. No raw field, simulator setup or checkpoint is licensed or redistributed.
+The parameter registry used to build the audit files swaps the correlation-length and anisotropy levels in 108 of 162 configurations. The paper reports the values recorded by the field generator; [PARAMETER_LABELS.md](PARAMETER_LABELS.md) gives the mapping.
 
-The included configuration files are representative archived settings, not a claim to include every seed's full executable launch environment. Summary checks do not replace cache-level or retraining reproduction. Software tagging does not resolve formal acceptance, publication metadata or the authors' final portal version.
+The configuration files are the recorded settings of the reported runs. They are not complete launch environments for every seed.

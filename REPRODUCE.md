@@ -1,27 +1,36 @@
 # Reproduction
 
-Run all commands from the repository root. The CPU quick start in README uses Python 3.9, PyTorch 2.1.0 CPU and the pinned analysis requirements. It is an inspection environment, distinct from the recorded GPU training environment; it does not certify numerical equivalence of retraining on another stack.
+Run all commands from the repository root. The CPU environment (Python 3.9, PyTorch 2.1.0, `requirements-cpu-lock.txt`) is used for verification and analysis; the reported models were trained on GPUs, and retraining on a different stack is not guaranteed to reproduce the archived numbers exactly.
 
 ## Data-free verification
 
+This is the sequence run by continuous integration:
+
 ```bash
 python scripts/check_release.py
-python -m unittest discover -s tests -v
+python scripts/build_manifest.py --check
 python scripts/validate_release_artifacts.py
 python scripts/verify_revision_evidence.py
+python -m unittest discover -s tests -v
 python scripts/reproduce_summaries.py --out-dir outputs/reproduction
 python scripts/make_figures.py --out_dir outputs/reproduction/figures
 python scripts/make_research_overview.py --out-dir outputs/reproduction/overview
-python scripts/build_manifest.py --check
 ```
 
-The summary script recalculates means and sample standard deviations from released seed records and exact two-sided Wilcoxon/paired t tests for the grouped split. It verifies the stored grouped statistics within explicitly stated rounding tolerances and retains the uncalibrated uncertainty and conductivity-twin findings. Screening outputs are read from archived results, not recomputed from absent prediction caches. The revision-evidence script recomputes all six primary statistical comparisons from the released per-seed values and checks the artifact-map hashes.
+| Script | What it checks |
+|---|---|
+| `check_release.py` | Sources parse; excluded file types, private paths and credentials are absent; recorded source hashes, the fixed split and the noK configuration are unchanged |
+| `build_manifest.py --check` | Every released file matches `MANIFEST.csv` |
+| `validate_release_artifacts.py` | Column schemas of the result tables cited in the paper |
+| `verify_revision_evidence.py` | Recomputes the six primary seed-aligned comparisons from `tables/primary_metric_per_seed.csv` and checks the hashes in `ARTIFACT_MAP.csv` |
+| `reproduce_summaries.py` | Recomputes means, sample standard deviations and exact two-sided Wilcoxon and paired *t* tests for the grouped split, and aggregates the archived screening, twin and prior-predictive summaries |
+| `make_figures.py`, `make_research_overview.py` | Regenerate the aggregate figures from the released tables |
 
-Generated output paths must be outside `tables/` and `metadata/`. No result source should be overwritten. Manifest generation excludes generated output, virtual environments, cache directories and Git metadata.
+Generated files are written under the ignored `outputs/` directory. The scripts refuse to write into `tables/`, `metadata/` or other source directories, and paired tests reject duplicate, missing or non-finite seed values.
 
-The summary and aggregate-figure commands reject the release root, its ancestors, source/evidence directories and resolved paths into those directories. Figure generation defaults to ignored `outputs/figures/`, not the archived `figures/` folder. Paired-test inputs must have unique, finite values and matching seed IDs; invalid pairing raises an error rather than silently dropping seeds.
+Screening results are aggregated from archived outputs; recomputing them requires the prediction caches, which are not released.
 
-## Entry-point checks
+## Command-line entry points
 
 ```bash
 python scripts/train_ta_anp.py --help
@@ -29,19 +38,24 @@ python scripts/export_prediction_cache.py --help
 python scripts/compute_plume_metrics.py --help
 python scripts/run_naive_baselines.py --help
 python scripts/paired_significance_tests.py --help
-python scripts/make_figures.py --help
-python scripts/build_manifest.py --help
-python scripts/validate_release_artifacts.py --help
 ```
 
-These are CLI checks, not training or full-field evaluation. No cluster credentials are required.
+## Stages that need the simulation fields
 
-## Restricted-data stages
+Training and full-field evaluation require the simulation fields, the fixed split (`metadata/param_split_fixed.json`) and the normalization statistics (`metadata/train_stats.json`). The noK run uses `use_k=false`, `use_flow=true`, 150 epochs, 320 × 320 patches, batch size 1 with gradient accumulation 16, AdamW (learning rate 1e-4, weight decay 0) and the loss coefficients in `configs/ta_anp_no_k.json`.
 
-Substantive training needs the frozen simulation fields, fixed split and recorded normalization. The noK configuration uses `use_k=false`, `use_flow=true`, 150 epochs, patch size 320, batch size 1 with gradient accumulation 16, AdamW `lr=1e-4`, zero weight decay and the archived loss coefficients. Do not reinterpret indices as uniformly spaced days. `C[0:14]` in the protocol record denotes inclusive indices 0–14, not Python slice syntax.
+Snapshot indices are not uniformly spaced in time (see the paper for the day of each index). In the protocol records, `C[0:14]` denotes the inclusive indices 0–14, not Python slice notation.
 
-Model selection and evaluation must follow the paper's target windows. The earlier-target references are not controlled measurements of the benefit of history. Checkpoints, complete reference-model trainers, prediction caches and raw fields are absent. Their regeneration and full numerical reproduction have not been tested as part of this release. No new training, fresh-seed simulation or journal-extension result is included.
+Trainers for the comparison models, checkpoints and prediction caches are not part of this release, so the corresponding rows of the paper can be inspected but not regenerated here.
 
-## Fresh clone
+## Using a fixed version
 
-Clone the repository, select tag `acml-v15-2026-10-15-r1`, and run the data-free commands above in the documented environment. A clean checkout should remain clean after verification because generated outputs are ignored. A clone does not grant access to the excluded simulation data or checkpoints.
+To check the version that accompanies the paper:
+
+```bash
+git clone https://github.com/loc-k-nguyen/groundwater-plume-forecasting.git
+cd groundwater-plume-forecasting
+git checkout acml-v15-2026-12-06-r2
+```
+
+Verification leaves the working tree clean because all outputs are ignored.

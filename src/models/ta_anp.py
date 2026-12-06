@@ -1,14 +1,14 @@
 """
-Transport-Aware Attentive Neural Process for long-horizon groundwater plume forecasting.
+Temporal Attentive Neural Process (TA-ANP) for groundwater plume forecasting.
 
-This extends the validated Neural Process baseline with:
-  - residual prediction anchored to the last observed frame
-  - optional K conditioning
-  - optional centroid-velocity flow context
+The model extends the attentive neural process in neural_process.py with
+  - a residual forecast anchored to the last observed frame,
+  - optional hydraulic-conductivity (K) conditioning by channel append or FiLM, and
+  - an optional centroid-velocity flow context derived from the observed history.
 
-The output is always an absolute log10(C) prediction. When residual mode is
-enabled, the decoder predicts a temporal residual and the last observed frame is
-added back internally.
+The output is always an absolute log10(C) prediction. In residual mode the
+decoder predicts a temporal residual and the last observed frame is added back
+internally.
 """
 
 from __future__ import annotations
