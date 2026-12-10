@@ -1,0 +1,27 @@
+{
+  "upload_type": "software",
+  "title": "Groundwater plume forecasting with TA-ANP: code and result artifacts",
+  "creators": [
+    {
+      "name": "Nguyen, Loc K.",
+      "affiliation": "Victoria University of Wellington",
+      "orcid": "0000-0003-0561-6659"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Nguyen, Binh P.",
+      "affiliation": "Victoria University of Wellington",
+      "type": "Supervisor"
+    }
+  ],
+  "description": "<p>Code and lightweight result artifacts for observation-conditioned Temporal Attentive Neural Processes (TA-ANP), which forecast long-horizon groundwater contaminant plumes from observed concentration histories. The release contains the model and training code, evaluation scripts, the result tables and figures reported in the article, and CPU checks that reproduce the summaries from the released artifacts. Simulation data, model checkpoints and prediction caches are not included.</p><p>Associated article: Loc K. Nguyen and Binh P. Nguyen, <em>Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting</em>, conditionally accepted to the ACML 2026 Journal Track (Machine Learning).</p>",
+  "license": "MIT",
+  "keywords": [
+    "neural processes",
+    "spatiotemporal forecasting",
+    "groundwater contaminant transport",
+    "surrogate modelling"
+  ],
+  "language": "eng"
+}

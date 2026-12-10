@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Release `acml-v15-2026-12-06-r2` is archived on Zenodo ([doi:10.5281/zenodo.25046304](https://doi.org/10.5281/zenodo.25046304); concept DOI [10.5281/zenodo.25046303](https://doi.org/10.5281/zenodo.25046303)). The README and `CITATION.cff` now give both DOIs.
+- Added `.zenodo.json` so that future releases carry the creator, affiliation, ORCID and license metadata.
+
 ## acml-v15-2026-12-06-r2
 
 - Corresponds to the camera-ready article and Supplementary Information (December 2026), whose Code availability statement links this repository.

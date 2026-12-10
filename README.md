@@ -3,12 +3,13 @@
 [![CPU reproducibility checks](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-3776AB.svg)](REPRODUCE.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046303.svg)](https://doi.org/10.5281/zenodo.25046303)
 
 Code and result artifacts for
 
 > Loc K. Nguyen and Binh P. Nguyen. **Observation-Conditioned Temporal Attentive Neural Processes for Long-Horizon Groundwater Plume Forecasting.** Conditionally accepted to the ACML 2026 Journal Track (*Machine Learning*).
 
-Release [`acml-v15-2026-12-06-r2`](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/tree/acml-v15-2026-12-06-r2) corresponds to the camera-ready article and its Supplementary Information.
+Release [`acml-v15-2026-12-06-r2`](https://github.com/loc-k-nguyen/groundwater-plume-forecasting/tree/acml-v15-2026-12-06-r2) corresponds to the camera-ready article and its Supplementary Information and is archived on Zenodo ([doi:10.5281/zenodo.25046304](https://doi.org/10.5281/zenodo.25046304)).
 
 ![Forecasting protocol, model overview and ten-seed plume SSIM of TA-ANP-noK and TA-ANP-full](figures/research_overview.png)
 
@@ -96,6 +97,19 @@ The simulated concentration and conductivity fields, groundwater model files, tr
             Long-Horizon Groundwater Plume Forecasting},
   note   = {Conditionally accepted to the ACML 2026 Journal Track (Machine Learning)},
   year   = {2026}
+}
+```
+
+To cite the software, use the Zenodo record. The concept DOI [10.5281/zenodo.25046303](https://doi.org/10.5281/zenodo.25046303) refers to all versions; [10.5281/zenodo.25046304](https://doi.org/10.5281/zenodo.25046304) refers to this release.
+
+```bibtex
+@software{nguyen2026taanp_code,
+  author    = {Nguyen, Loc K.},
+  title     = {Groundwater plume forecasting with {TA-ANP}},
+  version   = {acml-v15-2026-12-06-r2},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.25046304}
 }
 ```
 
